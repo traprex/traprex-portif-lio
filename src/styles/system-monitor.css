@@ -1,0 +1,212 @@
+
+/* =========================================
+   TRAPREX LINUX — SYSTEM MONITOR
+   Developer Edition
+========================================= */
+
+.system-monitor {
+  position: fixed;
+  top: auto;
+  bottom: 65px;
+  right: 22px;
+  z-index: 5;
+
+  width: 245px;
+  padding: 14px;
+  box-sizing: border-box;
+
+  background: rgba(5, 15, 8, 0.88);
+  border: 1px solid #286b3a;
+  border-radius: 4px;
+
+  color: #baffc5;
+  font-family: 'Courier New', monospace;
+
+  box-shadow:
+    0 0 12px rgba(0, 255, 65, 0.12),
+    inset 0 0 15px rgba(0, 255, 65, 0.03);
+
+  backdrop-filter: blur(6px);
+}
+
+/* CABEÇALHO */
+
+.monitor-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #286b3a;
+}
+
+.monitor-header strong {
+  color: #55ff77;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 6px #00ff41;
+}
+
+.monitor-led,
+.connection-indicator {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #55ff77;
+  box-shadow: 0 0 8px #00ff41;
+  animation: monitor-blink 1.5s infinite;
+}
+
+.monitor-version {
+  margin-left: auto;
+  color: #5b9668;
+  font-size: 10px;
+}
+
+/* RELÓGIO */
+
+.monitor-clock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 0;
+}
+
+.monitor-time {
+  color: #55ff77;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.monitor-date {
+  color: #91b99a;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+/* DIVISÓRIAS */
+
+.monitor-divider {
+  height: 1px;
+  background: #204b2b;
+  margin: 4px 0 11px;
+}
+
+/* INFORMAÇÕES DO SISTEMA */
+
+.monitor-system {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-bottom: 9px;
+}
+
+.monitor-system div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.monitor-label {
+  color: #5b9668;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.monitor-system strong {
+  color: #baffc5;
+  font-size: 10px;
+  text-align: right;
+}
+
+/* CPU E RAM */
+
+.monitor-resource {
+  margin-bottom: 12px;
+}
+
+.monitor-resource-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: #91b99a;
+  font-size: 10px;
+}
+
+.monitor-resource-heading strong {
+  color: #55ff77;
+}
+
+.monitor-progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  background: #14281a;
+  border: 1px solid #286b3a;
+  box-sizing: border-box;
+}
+
+.monitor-progress-fill {
+  height: 100%;
+  background: #55ff77;
+  box-shadow: 0 0 8px #00ff41;
+  transition: width 0.6s ease;
+}
+
+/* STATUS DA CONEXÃO */
+
+.monitor-connection {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 0 9px;
+  font-size: 9px;
+  color: #91b99a;
+}
+
+.monitor-connection strong {
+  margin-left: auto;
+  color: #55ff77;
+  font-size: 9px;
+}
+
+/* RODAPÉ */
+
+.monitor-footer {
+  padding-top: 9px;
+  border-top: 1px solid #204b2b;
+  color: #5b9668;
+  font-size: 9px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes monitor-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+  .system-monitor {
+    top: auto;
+    bottom: 60px;
+    right: 12px;
+    width: 210px;
+    padding: 11px;
+  }
+
+  .monitor-time {
+    font-size: 23px;
+  }
+}

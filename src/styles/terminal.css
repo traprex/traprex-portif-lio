@@ -1,0 +1,195 @@
+
+/* =========================================
+   TRAPREX LINUX — TERMINAL
+   Developer Edition
+========================================= */
+
+.terminal-app {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background: #050a06;
+  color: #55ff77;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SAÍDA DO TERMINAL
+========================================= */
+
+.terminal-output {
+  flex: 1;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  line-height: 1.5;
+  font-family: 'Courier New', monospace;
+}
+
+.terminal-line {
+  color: #baffc5;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+/* =========================================
+   LINHA DE COMANDO
+========================================= */
+
+.terminal-input-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.terminal-input-line span {
+  color: #55ff77;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.terminal-input-line input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: inherit;
+  caret-color: #55ff77;
+}
+
+/* =========================================
+   SUGESTÕES DE COMANDOS
+========================================= */
+
+.terminal-suggestions {
+  margin-bottom: 10px;
+  border-left: 2px solid #286b3a;
+  padding-left: 8px;
+}
+
+.terminal-suggestion {
+  padding: 5px 8px;
+  color: #91b99a;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12px;
+}
+
+.terminal-suggestion:hover {
+  color: #55ff77;
+  background: #102b19;
+}
+
+.terminal-suggestion.selected {
+  color: #55ff77;
+  background: #153b22;
+  text-shadow: 0 0 6px #55ff77;
+}
+
+/* =========================================
+   BARRA DE ROLAGEM
+========================================= */
+
+.terminal-app::-webkit-scrollbar,
+.terminal-output::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-app::-webkit-scrollbar-thumb,
+.terminal-output::-webkit-scrollbar-thumb {
+  background: #286b3a;
+  border-radius: 4px;
+}
+
+.terminal-app::-webkit-scrollbar-track,
+.terminal-output::-webkit-scrollbar-track {
+  background: #050a06;
+}
+
+/* =========================================
+   MATRIX — TELA
+========================================= */
+
+.matrix-screen {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 4px;
+  overflow: hidden;
+  background: #000000;
+  color: #55ff77;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  text-shadow:
+    0 0 4px #00ff41,
+    0 0 8px #00ff41;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   MATRIX — COLUNAS
+========================================= */
+
+.matrix-column {
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  white-space: pre;
+  line-height: 1.2;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  animation: matrix-fall 0.7s linear infinite;
+}
+
+/* =========================================
+   MATRIX — ANIMAÇÃO
+========================================= */
+
+@keyframes matrix-fall {
+  0% {
+    transform: translateY(-30%);
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(30%);
+    opacity: 0.4;
+  }
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 500px) {
+  .terminal-app {
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .terminal-input-line {
+    gap: 5px;
+  }
+
+  .matrix-screen {
+    gap: 2px;
+    font-size: 10px;
+  }
+}

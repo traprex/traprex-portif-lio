@@ -1,0 +1,95 @@
+
+/* Fundo principal do sistema */
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #050c0b 0%,
+    #10291c 35%,
+    #28623e 65%,
+    #091611 65%
+  );
+}
+
+/* Sol retrô */
+.retro-sun {
+  position: absolute;
+  width: clamp(180px, 30vw, 420px);
+  aspect-ratio: 1;
+  left: 60%;
+  bottom: 35%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    #c9f5a0,
+    #76c442
+  );
+  box-shadow: 0 0 60px #76c44240;
+
+  mask-image: repeating-linear-gradient(
+    to bottom,
+    black 0px,
+    black 18px,
+    transparent 18px,
+    transparent 22px
+  );
+}
+
+/* Grade em perspectiva */
+.retro-grid {
+  position: absolute;
+  bottom: -20%;
+  left: -50%;
+  width: 200%;
+  height: 55%;
+
+  background-image:
+    linear-gradient(#427e4b 1px, transparent 1px),
+    linear-gradient(90deg, #427e4b 1px, transparent 1px);
+
+  background-size: 65px 65px;
+  transform: perspective(300px) rotateX(55deg);
+  transform-origin: center top;
+}
+
+/* Efeito de monitor CRT */
+.crt-effect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+
+  z-index: 10;
+}
+
+/* Identidade visual do sistema */
+.system-brand {
+  position: absolute;
+  top: 30px;
+  right: 35px;
+  text-align: right;
+  font-family: monospace;
+  color: #9bdc70;
+}
+
+.system-brand h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 5px;
+}
+
+.system-brand p {
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: 4px;
+}

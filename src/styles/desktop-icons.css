@@ -1,0 +1,79 @@
+
+.desktop-icons {
+  position: absolute;
+  top: 15px;
+  left: 10px;
+  bottom: 58px;
+  z-index: 20;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.desktop-icons::-webkit-scrollbar {
+  display: none;
+}
+
+.desktop-icon {
+  width: 110px;
+  padding: 8px 4px;
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+
+  color: #dfe6d5;
+  cursor: pointer;
+}
+
+.icon-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  filter: drop-shadow(3px 3px 0 #050c0b);
+}
+
+.icon-label {
+  background: #091611;
+  padding: 3px 5px;
+
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+
+  text-shadow: 1px 1px #000;
+}
+
+.desktop-icon:hover {
+  background: #9bdc7020;
+  border: 1px dashed #9bdc70;
+}
+
+.desktop-icon:hover .icon-label {
+  background: #315d3d;
+}
+
+.desktop-icon:active {
+  background: #9bdc7040;
+}
+
+.desktop-icon:active .icon-image {
+  transform: translate(2px, 2px);
+}
+
+.desktop-icon:focus-visible {
+  outline: 1px dashed #9bdc70;
+  outline-offset: -2px;
+}

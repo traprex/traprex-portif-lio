@@ -1,0 +1,273 @@
+
+/* =========================================
+   TRAPREX LINUX — RESUME
+   Developer Edition
+========================================= */
+
+.resume-app {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  padding: 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: auto;
+  background: #080e09;
+  color: #baffc5;
+  font-family: 'Courier New', monospace;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #286b3a;
+}
+
+.resume-header h2 {
+  margin: 0 0 6px;
+  color: #55ff77;
+  font-size: 20px;
+  text-shadow: 0 0 8px #00ff41;
+}
+
+.resume-header p {
+  margin: 0;
+  color: #91b99a;
+  font-size: 12px;
+}
+
+.resume-status {
+  color: #55ff77;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* =========================================
+   INFORMAÇÕES DO PDF
+========================================= */
+
+.resume-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 12px;
+  background: #102016;
+  border: 1px solid #286b3a;
+}
+
+.resume-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resume-label {
+  color: #5b9668;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.resume-info strong {
+  color: #baffc5;
+  font-size: 12px;
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.resume-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 14px;
+  background: #174d27;
+  border: 1px solid #55ff77;
+  color: #55ff77;
+  font-size: 11px;
+  font-weight: bold;
+  font-family: inherit;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+  box-sizing: border-box;
+}
+
+.resume-button:hover {
+  background: #55ff77;
+  color: #050a06;
+  box-shadow: 0 0 10px #55ff77;
+}
+
+.resume-button.secondary {
+  background: #102016;
+  border-color: #286b3a;
+  color: #baffc5;
+}
+
+.resume-button.secondary:hover {
+  background: #153b22;
+  border-color: #55ff77;
+  color: #55ff77;
+}
+
+/* =========================================
+   VISUALIZADOR PDF
+========================================= */
+
+.resume-preview {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  overflow: hidden;
+  border: 1px solid #286b3a;
+  background: #17231b;
+}
+
+.resume-preview iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  display: block;
+  border: none;
+  background: #ffffff;
+}
+
+/* =========================================
+   CARREGAMENTO
+========================================= */
+
+.resume-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  background: #080e09;
+  color: #55ff77;
+  font-size: 12px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.resume-loader {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #174d27;
+  border-top-color: #55ff77;
+  border-radius: 50%;
+  animation: resume-spin 0.8s linear infinite;
+}
+
+@keyframes resume-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   ERRO DO PDF
+========================================= */
+
+.resume-error {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  color: #baffc5;
+}
+
+.resume-error h3 {
+  color: #ff7777;
+  font-size: 15px;
+}
+
+.resume-error p {
+  font-size: 12px;
+}
+
+/* =========================================
+   TELA CHEIA
+========================================= */
+
+.resume-preview.fullscreen {
+  position: fixed;
+  inset: 10px;
+  z-index: 9999;
+  min-height: 0;
+  background: #ffffff;
+  border: 2px solid #55ff77;
+}
+
+.resume-preview.fullscreen iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.resume-footer {
+  padding-top: 10px;
+  border-top: 1px solid #286b3a;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #5b9668;
+  font-size: 10px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 500px) {
+  .resume-app {
+    padding: 10px;
+  }
+
+  .resume-header h2 {
+    font-size: 17px;
+  }
+
+  .resume-actions {
+    flex-direction: column;
+  }
+
+  .resume-button {
+    width: 100%;
+  }
+
+  .resume-info {
+    gap: 15px;
+  }
+
+  .resume-footer {
+    font-size: 9px;
+  }
+}
