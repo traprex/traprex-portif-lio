@@ -665,20 +665,20 @@
 ================================================================ */
 
 .helpdesk-rpg-app {
-  --pixel-ink: #241b3d;
-  --pixel-purple: #6d4bc4;
-  --pixel-lilac: #a98cff;
-  --pixel-cyan: #55e4dc;
-  --pixel-yellow: #ffd166;
-  --pixel-coral: #ff7b72;
-  --pixel-panel: #fff8e8;
-  --pixel-panel-soft: #f3e9ff;
+  --pixel-ink: #4b352b;
+  --pixel-purple: #86624c;
+  --pixel-lilac: #d8b58c;
+  --pixel-cyan: #62c6b8;
+  --pixel-yellow: #f5c85b;
+  --pixel-coral: #e68168;
+  --pixel-panel: #fff5dc;
+  --pixel-panel-soft: #f4e4c4;
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(circle at 10% 0%, rgba(169, 140, 255, 0.28), transparent 26%),
-    radial-gradient(circle at 100% 100%, rgba(85, 228, 220, 0.16), transparent 32%),
-    #302452;
+    radial-gradient(circle at 10% 0%, rgba(255, 244, 214, 0.28), transparent 26%),
+    radial-gradient(circle at 100% 100%, rgba(98, 198, 184, 0.16), transparent 32%),
+    #80604b;
   color: var(--pixel-ink);
   font-family: 'Trebuchet MS', 'Courier New', monospace;
 }
@@ -705,14 +705,14 @@
 
 .noc-topbar {
   padding: 14px 16px;
-  background: linear-gradient(135deg, #8060d7 0%, #5941a6 58%, #443281 100%);
+  background: linear-gradient(135deg, #d99562 0%, #b97754 58%, #925c47 100%);
   color: #fff8e8;
 }
 
 .noc-brand-icon {
   border: 3px solid var(--pixel-ink);
   border-radius: 10px;
-  background: linear-gradient(145deg, var(--pixel-cyan), #269fae);
+  background: linear-gradient(145deg, var(--pixel-cyan), #3e9f98);
   color: var(--pixel-ink);
   box-shadow: 3px 3px 0 var(--pixel-ink);
 }
@@ -734,7 +734,7 @@
 .queue-item {
   border: 2px solid var(--pixel-ink);
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--pixel-panel), #e8dcff);
+  background: linear-gradient(135deg, var(--pixel-panel), #ead1aa);
   box-shadow: 3px 4px 0 rgba(36, 27, 61, 0.55);
 }
 
@@ -759,7 +759,7 @@
 .noc-window-titlebar {
   min-height: 46px;
   border-bottom: 3px solid var(--pixel-ink);
-  background: linear-gradient(90deg, #ff8b7f, #ffb86b);
+  background: linear-gradient(90deg, #eaa477, #f1c36e);
   color: var(--pixel-ink);
 }
 
@@ -798,7 +798,7 @@
 .game-description {
   border-left: 4px solid var(--pixel-cyan);
   border-radius: 8px;
-  background: #e3fbf5;
+  background: #e8f5e4;
   color: var(--pixel-ink);
   box-shadow: 3px 3px 0 rgba(36, 27, 61, 0.25);
 }
@@ -836,8 +836,8 @@
 
 .helpdesk-rpg-statusbar {
   border-color: var(--pixel-ink);
-  background: #211a3b;
-  color: #d9cbff;
+  background: #4b352b;
+  color: #f5e6c6;
 }
 
 @media (prefers-reduced-motion: no-preference) {
