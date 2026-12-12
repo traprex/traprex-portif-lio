@@ -13,6 +13,7 @@ import Terminal from './applications/Terminal'
 import Contact from './applications/Contact'
 import Resume from './applications/Resume'
 import SystemMonitor from './components/SystemMonitor'
+import HelpDeskRPG from './applications/helpDeskRPG/helpDeskRPG'
 
 function App() {
   const {
@@ -53,6 +54,8 @@ function App() {
             <Contact />
           ) : app.id === 'resume' ? (
             <Resume />
+          ) : app.id === 'helpdesk-rpg' ? (
+            <HelpDeskRPG />
           ) : (
             <>
               <h2>{app.title}</h2>

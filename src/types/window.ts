@@ -7,6 +7,7 @@ export type AppId =
   | 'resume'
   | 'terminal'
   | 'contact'
+  | 'helpdesk-rpg'
 
 export interface WindowState {
   id: AppId

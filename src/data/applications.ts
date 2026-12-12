@@ -14,4 +14,5 @@ export const applications: Application[] = [
   { id: 'resume', name: 'Currículo.pdf' },
   { id: 'terminal', name: 'Terminal' },
   { id: 'contact', name: 'Contato' },
+  { id: 'helpdesk-rpg', name: 'HelpDesk RPG' },
 ]
