@@ -26,6 +26,7 @@ export class OfficeScene extends Phaser.Scene {
   private statusText!: Phaser.GameObjects.Text
 
   private statusLeds: Phaser.GameObjects.Rectangle[] = []
+  private agents: Phaser.GameObjects.Sprite[] = []
   private activityTimer?: Phaser.Time.TimerEvent
 
   constructor() {
@@ -35,6 +36,7 @@ export class OfficeScene extends Phaser.Scene {
   create(): void {
     this.drawEnvironment()
     this.createWorkstation()
+    this.createAgentStations()
     this.createAnalyst()
     this.createStatusPanel()
 
@@ -403,6 +405,49 @@ export class OfficeScene extends Phaser.Scene {
     )
   }
 
+  // Estações secundárias: cada agente representa uma função do fluxo de suporte.
+  private createAgentStations(): void {
+    const stations = [
+      { x: 275, y: 374, role: 'TRIAGEM', tint: 0xffc857 },
+      { x: 700, y: 374, role: 'AUTOMAÇÃO', tint: 0x8be9fd },
+    ]
+
+    stations.forEach((station) => {
+      this.add.rectangle(station.x, station.y - 27, 108, 12, 0x7d573c)
+        .setStrokeStyle(2, 0xd0a16a)
+        .setDepth(station.y - 30)
+
+      this.add.rectangle(station.x, station.y - 44, 34, 25, 0x101a25)
+        .setStrokeStyle(2, 0x8aa6b5)
+        .setDepth(station.y - 45)
+
+      this.add.rectangle(station.x, station.y - 44, 26, 17, 0x245b63)
+        .setDepth(station.y - 46)
+
+      const agent = createNocAnalystSprite(this, station.x, station.y)
+        .setTint(station.tint)
+        .setDepth(station.y)
+
+      this.agents.push(agent)
+
+      this.add.text(station.x, station.y + 48, station.role, {
+        fontFamily: 'monospace',
+        fontSize: '9px',
+        color: '#fff1c7',
+        backgroundColor: '#302452',
+        padding: { x: 5, y: 3 },
+        stroke: '#171222',
+        strokeThickness: 3,
+      }).setOrigin(0.5).setDepth(station.y + 2)
+
+      this.add.text(station.x + 35, station.y - 66, '●', {
+        fontFamily: 'monospace',
+        fontSize: '14px',
+        color: station.tint === 0xffc857 ? '#ffd166' : '#55e4dc',
+      }).setDepth(station.y + 3)
+    })
+  }
+
   // ==========================================
   // ANALISTA
   // ==========================================
@@ -497,6 +542,8 @@ export class OfficeScene extends Phaser.Scene {
   private startTypingAnimation(): void {
     this.analyst.play('noc-analyst-typing')
 
+    this.agents.forEach((agent) => agent.play('noc-analyst-typing'))
+
     this.tweens.killTweensOf(this.primaryMonitor)
 
     this.primaryMonitor.setAlpha(1)
@@ -512,6 +559,8 @@ export class OfficeScene extends Phaser.Scene {
 
   private stopTypingAnimation(): void {
     this.analyst.play('noc-analyst-idle')
+
+    this.agents.forEach((agent) => agent.play('noc-analyst-idle'))
 
     this.tweens.killTweensOf(this.primaryMonitor)
 
@@ -678,6 +727,7 @@ export class OfficeScene extends Phaser.Scene {
     this.activityTimer?.remove()
 
     this.tweens.killTweensOf(this.analyst)
+    this.agents.forEach((agent) => this.tweens.killTweensOf(agent))
     this.tweens.killTweensOf(this.primaryMonitor)
     this.tweens.killTweensOf(this.activityText)
     this.tweens.killTweensOf(this.statusText)
