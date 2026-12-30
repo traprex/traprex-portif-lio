@@ -3,6 +3,28 @@ import '../styles/projects.css'
 
 const projects = [
   {
+    name: 'FinTrack',
+    category: 'Front-end',
+    icon: '📊',
+    description:
+      'Laboratório financeiro com receitas e despesas fictícias. Inclui CRUD, cálculos em centavos, filtros, gráficos, persistência local e exportação de dados.',
+    technologies: ['TypeScript', 'JavaScript', 'HTML', 'CSS', 'Node Test'],
+    status: 'Demonstração disponível',
+    demo: 'https://traprex.github.io/fintrack-lab/',
+    source: 'https://github.com/traprex/fintrack-lab',
+  },
+  {
+    name: 'NetPulse',
+    category: 'Backend / Full Stack',
+    icon: '📡',
+    description:
+      'Laboratório de gestão de incidentes com API REST, alertas idempotentes, SLA, histórico de alterações e painel demonstrativo bilíngue.',
+    technologies: ['Python', 'FastAPI', 'SQLite', 'JavaScript'],
+    status: 'Demonstração disponível',
+    demo: 'https://traprex.github.io/netpulse/',
+    source: 'https://github.com/traprex/netpulse',
+  },
+  {
     name: 'Sistema de E-commerce',
     category: 'Full Stack',
     icon: '🛒',
@@ -69,6 +91,18 @@ export default function Projects() {
               ))}
             </div>
 
+            {project.demo && (
+              <div>
+                <a className="projects-github" href={project.demo} target="_blank" rel="noreferrer">
+                  Abrir demonstração ↗
+                </a>
+                {' '}
+                <a className="projects-github" href={project.source} target="_blank" rel="noreferrer">
+                  Código-fonte ↗
+                </a>
+              </div>
+            )}
+
             <div className="project-status">
               <span>●</span> {project.status}
             </div>
@@ -93,3 +127,4 @@ export default function Projects() {
     </article>
   )
 }
+
