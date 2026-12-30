@@ -1,75 +1,61 @@
-# React + TypeScript + Vite
+<div align="center">
+<img src="https://raw.githubusercontent.com/traprex/traprex/main/traprex.png" alt="TrapRex Digital Studio mascot" width="145" />
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# TrapRex Linux — Developer Edition
 
-Currently, two official plugins are available:
+**An interactive retro desktop portfolio with a network operations simulator.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[**Launch the live demo →**](https://traprex-linux.vercel.app/)
 
-## React Compiler
+</div>
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Overview
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+TrapRex Linux is a browser-based portfolio inspired by retro operating systems. It brings together my professional background, projects, and skills in a desktop interface with application windows, shortcuts, and a simulated terminal.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## HelpDesk RPG
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+A fictional network operations center (NOC) simulator inspired by my IT support experience. Its incident engine applies business rules to incoming mock network alerts:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Alerts are validated and routed to the appropriate queue.
+- Repeated events for the same device and queue append to the active ticket instead of creating duplicates.
+- Simulated OLT configuration issues follow diagnosis, correction, and validation stages.
+- Simulated fiber breaks create a mock service order and dispatch it to field support.
+- Ticket changes are recorded in an operation log.
 
+Open **HelpDesk RPG** on the demo desktop and maximize its window to watch the automatic simulation. It is an educational browser demo, not connected to a production NOC or live Zabbix instance.
+
+## Tech Stack
+
+React · TypeScript · Vite · Phaser · ESLint
+
+## Run locally
+
+With Node.js and npm installed:
+
+```bash
+git clone https://github.com/traprex/traprex-portif-lio.git
+cd traprex-portif-lio
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Static analysis and production build:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run lint
+npm run build
 ```
+
+## Explore the code
+
+- [Incident processing and duplicate ticket prevention](src/applications/helpDeskRPG/services/incidentEngine.ts)
+- [Fictional monitoring events](src/applications/helpDeskRPG/services/zabbixSimulator.ts)
+- [Window manager](src/hooks/useWindowManager.ts)
+- [Simulated terminal](src/applications/Terminal.tsx)
+
+---
+
+**Thomas Henrique Ferreira · [TrapRex Digital Studio](https://github.com/traprex)**
