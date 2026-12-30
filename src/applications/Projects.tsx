@@ -3,6 +3,50 @@ import '../styles/projects.css'
 
 const projects = [
   {
+    name: 'StockFlow',
+    category: 'Backend / Java',
+    icon: '📦',
+    description:
+      'Laboratório de estoque com movimentações, validação de quantidades, regras transacionais e testes automatizados.',
+    technologies: ['Java', 'Spring Boot', 'PostgreSQL'],
+    status: 'Demonstração disponível',
+    demo: 'https://traprex.github.io/stockflow/',
+    source: 'https://github.com/traprex/stockflow',
+  },
+  {
+    name: 'DevOps Lab',
+    category: 'DevOps / Engenharia',
+    icon: '🚀',
+    description:
+      'Aplicação de laboratório com health checks, testes, definição de pipeline e imagem Docker.',
+    technologies: ['Python', 'Docker', 'GitHub Actions'],
+    status: 'Demonstração disponível',
+    demo: 'https://traprex.github.io/devops-lab/',
+    source: 'https://github.com/traprex/devops-lab',
+  },
+  {
+    name: 'JobTrack',
+    category: 'Full Stack',
+    icon: '🎯',
+    description:
+      'Laboratório de gerenciamento de candidaturas e entrevistas, com indicadores e autenticação no backend.',
+    technologies: ['API REST', 'SQL', 'JavaScript'],
+    status: 'Demonstração disponível',
+    demo: 'https://traprex.github.io/jobtrack/',
+    source: 'https://github.com/traprex/jobtrack',
+  },
+  {
+    name: 'Estudos de caso técnicos',
+    category: 'Arquitetura / Engenharia',
+    icon: '🧩',
+    description:
+      'Exploração interativa de arquitetura, fluxos, decisões técnicas, desafios e limites dos projetos do portfólio.',
+    technologies: ['Arquitetura', 'APIs', 'Testes', 'JavaScript'],
+    status: 'Demonstração disponível',
+    demo: 'https://traprex.github.io/traprex-case-studies/',
+    source: 'https://github.com/traprex/traprex-case-studies',
+  },
+  {
     name: 'SprintBoard',
     category: 'Full Stack',
     icon: '📋',
