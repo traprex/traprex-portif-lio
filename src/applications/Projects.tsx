@@ -3,6 +3,50 @@ import '../styles/projects.css'
 
 const projects = [
   {
+    name: 'SprintBoard',
+    category: 'Full Stack',
+    icon: '📋',
+    description:
+      'Laboratório de gestão de projetos e tarefas em Kanban, com fluxo de trabalho, histórico e autenticação no backend local.',
+    technologies: ['Python', 'FastAPI', 'SQL', 'JavaScript'],
+    status: 'Demonstração disponível',
+    demo: 'https://traprex.github.io/sprintboard/',
+    source: 'https://github.com/traprex/sprintboard',
+  },
+  {
+    name: 'TrapRex Drive',
+    category: 'Backend / Full Stack',
+    icon: '📁',
+    description:
+      'Gerenciador de arquivos para estudar upload, download, organização em pastas, pesquisa, integridade e segurança de armazenamento.',
+    technologies: ['Python', 'FastAPI', 'SQLite', 'JavaScript'],
+    status: 'Demonstração disponível',
+    demo: 'https://traprex.github.io/traprex-drive/',
+    source: 'https://github.com/traprex/traprex-drive',
+  },
+  {
+    name: 'API Studio',
+    category: 'Ferramentas de desenvolvimento',
+    icon: '🔌',
+    description:
+      'Cliente de requisições HTTP para explorar métodos REST, parâmetros, headers, JSON, respostas, coleções e histórico.',
+    technologies: ['JavaScript', 'HTTP', 'REST', 'Node Test'],
+    status: 'Demonstração disponível',
+    demo: 'https://traprex.github.io/api-studio/',
+    source: 'https://github.com/traprex/api-studio',
+  },
+  {
+    name: 'AlgoLab',
+    category: 'Algoritmos',
+    icon: '🧮',
+    description:
+      'Visualizador interativo de algoritmos de ordenação e busca e de estruturas de dados, com execução passo a passo e métricas de operações.',
+    technologies: ['JavaScript', 'Algoritmos', 'Estruturas de dados', 'Node Test'],
+    status: 'Demonstração disponível',
+    demo: 'https://traprex.github.io/algolab/',
+    source: 'https://github.com/traprex/algolab',
+  },
+  {
     name: 'FinTrack',
     category: 'Front-end',
     icon: '📊',
@@ -62,7 +106,7 @@ export default function Projects() {
         <div>
           <h1>Meus Projetos</h1>
           <p>
-            Projetos pessoais e aplicações desenvolvidas durante meus estudos.
+            Projetos e laboratórios de estudo em desenvolvimento de software.
           </p>
         </div>
       </header>
@@ -127,4 +171,5 @@ export default function Projects() {
     </article>
   )
 }
+
 
